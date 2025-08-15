@@ -1,0 +1,181 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background: #fff;
+  line-height: 1.6;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  background-color: #1e1e1e;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+nav a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #00bfff;
+}
+
+/* Header & Footer */
+header, footer {
+  padding: 40px 20px;
+  background-color: #2c2c2c;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+footer {
+  font-size: 1.2rem;
+  box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+footer:hover {
+  background-color: #1e1e1e;
+  box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 60px 20px;
+  transition: opacity 1s ease, transform 1s ease, background-color 0.4s, color 0.4s;
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.assignment1 { background-color: #d3f9d8; }
+.assignment2 { background-color: #d0ebff; }
+.assignment3 { background-color: #ffe8cc; }
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Wrapper to scale iframe */
+.iframe-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: scale(1);  /* 100% size */
+  transform-origin: top center; /* keep it centered */
+  width: 100%;
+}
+
+/* Remove width/height restrictions on iframe */
+iframe {
+  width: 100%;
+  height: 500px; /* original height, scaled automatically */
+  max-width: 1000px;
+  border: none;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  border-radius: 10px;
+  transition: box-shadow 0.4s;
+}
+
+iframe:hover {
+  box-shadow: 0 0 25px rgba(0, 191, 255, 0.7);
+}
+
+/* Scroll to top button */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background-color: #00bfff;
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 20px;
+  display: none;
+  z-index: 1001;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  transition: background-color 0.3s;
+}
+
+#scrollTopBtn:hover {
+  background-color: #0094d6;
+}
+
+/* Dark Mode Toggle */
+#darkModeToggle {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  background-color: #444;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  z-index: 1002;
+  transition: background-color 0.3s;
+}
+
+#darkModeToggle:hover {
+  background-color: #666;
+}
+
+/* Dark mode */
+body.dark-mode {
+  background-color: #121212;
+  color: #eee;
+}
+
+body.dark-mode nav { background-color: #000; }
+body.dark-mode nav a { color: #eee; }
+body.dark-mode nav a:hover { color: #00bfff; }
+body.dark-mode header, body.dark-mode footer { background-color: #000; color: #eee; }
+body.dark-mode section.assignment1 { background-color: #083d77; color: #ddd; }
+body.dark-mode section.assignment2 { background-color: #155d27; color: #ddd; }
+body.dark-mode section.assignment3 { background-color: #a65f00; color: #ddd; }
+body.dark-mode iframe { box-shadow: 0 0 20px #00bfff; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { flex-direction: column; }
+  h2 { font-size: 1.5rem; }
+  iframe { height: 300px; width: 100%; }
+  #darkModeToggle { top: auto; bottom: 100px; right: 40px; }
+}

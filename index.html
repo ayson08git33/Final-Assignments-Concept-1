@@ -1,0 +1,248 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CGD 200 Summer 2025 Assignments</title>
+  <style>
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      background: #fff;
+      line-height: 1.6;
+      transition: background-color 0.4s, color 0.4s;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      background-color: #1e1e1e;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 5px 20px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: #00bfff;
+    }
+    header, footer {
+      padding: 20px 5px;
+      background-color: #2c2c2c;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+    }
+    section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 20px;
+      transition: opacity 1s ease, transform 1s ease, background-color 0.4s, color 0.4s;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .assignment1 { background-color: #d3f9d8; }
+    .assignment2 { background-color: #d0ebff; }
+    .assignment3 { background-color: #ffe8cc; }
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+    iframe {
+      width: 100%;
+      max-width: 1000px;
+      height: 500px;
+      border: none;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+      border-radius: 10px;
+      transition: box-shadow 0.4s;
+    }
+    iframe:hover {
+      box-shadow: 0 0 25px rgba(0, 191, 255, 0.7);
+    }
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #00bfff;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 20px;
+      display: none;
+      z-index: 1001;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: background-color 0.3s;
+    }
+    #scrollTopBtn:hover {
+      background-color: #0094d6;
+    }
+    #darkModeToggle {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      z-index: 1002;
+      transition: background-color 0.3s;
+    }
+    #darkModeToggle:hover {
+      background-color: #666;
+    }
+    body.dark-mode {
+      background-color: #121212;
+      color: #eee;
+    }
+    body.dark-mode nav {
+      background-color: #000;
+    }
+    body.dark-mode nav a {
+      color: #eee;
+    }
+    body.dark-mode nav a:hover {
+      color: #00bfff;
+    }
+    body.dark-mode header, body.dark-mode footer {
+      background-color: #000;
+      color: #eee;
+    }
+    body.dark-mode section.assignment1 { background-color: #083d77; color: #ddd; }
+    body.dark-mode section.assignment2 { background-color: #155d27; color: #ddd; }
+    body.dark-mode section.assignment3 { background-color: #a65f00; color: #ddd; }
+    body.dark-mode iframe {
+      box-shadow: 0 0 20px #00bfff;
+    }
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+      }
+      h2 {
+        font-size: 1.5rem;
+      }
+      iframe {
+        height: 300px;
+        width: 100%;
+      }
+      #darkModeToggle {
+        top: auto;
+        bottom: 100px;
+        right: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <nav>
+    <a href="#assignment1">Assignment 1</a>
+    <a href="#assignment2">Assignment 2</a>
+    <a href="#assignment3">Assignment 3</a>
+    <a href="#footer">Footer</a>
+  </nav>
+
+  <!-- Header -->
+  <header id="header">CGD 200 Summer 2025 Assignments by Allyson Alfuente</header>
+
+  <!-- Assignment 1 Section -->
+  <section id="assignment1" class="assignment1 fade-in">
+    <iframe src="https://ayson08git33.github.io/CGD200-Assignment-No.1and2/" title="Assignment 1"></iframe>
+  </section>
+
+  <!-- Assignment 2 Section -->
+  <section id="assignment2" class="assignment2 fade-in">
+    <iframe src="https://ayson08git33.github.io/Assignment-No.2-Top-5-movies/" title="Assignment 2"></iframe>
+  </section>
+
+  <!-- Assignment 3 Section -->
+  <section id="assignment3" class="assignment3 fade-in">
+    <iframe src="https://ayson08git33.github.io/Assignment-No.3-Artist-Page/" title="Assignment 3"></iframe>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" style="
+      background-color: #2c2c2c;
+      color: white;
+      padding: 40px 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.2);
+      transition: background-color 0.3s, box-shadow 0.3s;
+  ">
+      © 2025 CGD 200 Summer Assignments
+</footer>
+
+<style>
+  #footer:hover {
+    background-color: #1e1e1e;
+    box-shadow: 0 -6px 15px rgba(0,0,0,0.3);
+  }
+</style>
+
+
+  <!-- Scroll to top button -->
+  <button id="scrollTopBtn" aria-label="Scroll to top">↑</button>
+
+  <!-- Dark Mode Toggle Button -->
+  <button id="darkModeToggle" aria-pressed="false" aria-label="Toggle dark mode">Dark Mode</button>
+
+  <script>
+    const sections = document.querySelectorAll("section");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    sections.forEach(section => observer.observe(section));
+
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      scrollBtn.style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+    scrollBtn.addEventListener('click', () => {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    });
+
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    darkModeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      darkModeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      darkModeToggle.setAttribute('aria-pressed', isDark);
+    });
+  </script>
+
+</body>
+</html>
