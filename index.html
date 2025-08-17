@@ -28,51 +28,49 @@
 
     /* Sections */
     section {
-      min-height: 80vh;
+      min-height: 100vh;  /* full viewport height */
       display: flex;
       justify-content: center;
       align-items: center;
       flex-direction: column;
       text-align: center;
-      padding: 60px 40px;  /* horizontal padding */
+      padding: 40px;
       transition: opacity 1s ease, transform 1s ease, background-color 0.4s, color 0.4s;
       opacity: 0;
       transform: translateY(50px);
     }
     section.visible { opacity:1; transform:translateY(0); }
 
-    /* Gradients */
-    section.assignment1 { 
-      background: linear-gradient(135deg, #d3f9d8, #a6f1a6); 
-    }
-    section.assignment2 { 
-      background: linear-gradient(135deg, #d0ebff, #90d4ff); 
-    }
-    section.assignment3 { 
-      background: linear-gradient(135deg, #ffe8cc, #ffd1a3); 
-    }
+    /* Section Gradients */
+    section.assignment1 { background: linear-gradient(135deg, #d3f9d8, #a6f1a6); }
+    section.assignment2 { background: linear-gradient(135deg, #d0ebff, #90d4ff); }
+    section.assignment3 { background: linear-gradient(135deg, #ffe8cc, #ffd1a3); }
 
     /* Headings */
     h2 { font-size:2rem; margin-bottom:20px; }
 
-    /* Iframes */
-    iframe {
-      width: 100%;           /* fit container width with padding */
-      max-width: 2000px;     /* optional max width for large screens */
-      height: 150vh;
-      border:none;
-      box-shadow:0 0 15px rgba(0,0,0,0.2);
-      border-radius:10px;
-      transition: box-shadow 0.4s;
-      transform: scale(0.8);
-      transform-origin: top center;
-    }
-    iframe:hover { box-shadow:0 0 25px rgba(0,191,255,0.7); }
+    /* Fade-in helper class */
+    .fade-in { opacity: 0; transform: translateY(50px); transition: opacity 1s, transform 1s; }
 
-    /* Responsive scaling */
-    @media (max-width:1024px) { iframe { transform:scale(0.75); } }
-    @media (max-width:768px)  { iframe { transform:scale(0.65); } }
-    @media (max-width:480px)  { iframe { transform:scale(0.55); } }
+    /* Full-height Iframes */
+    .iframe-container {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 120px); /* full section minus header/padding */
+      max-width: 2000px;
+      margin-bottom: 30px;
+    }
+    .iframe-container iframe {
+      position: absolute;
+      top:0; left:0;
+      width:100%;
+      height:100%;
+      border:none;
+      border-radius:10px;
+      box-shadow:0 0 15px rgba(0,0,0,0.2);
+      transition: box-shadow 0.4s;
+    }
+    .iframe-container iframe:hover { box-shadow:0 0 25px rgba(0,191,255,0.7); }
 
     /* Scroll to top button */
     #scrollTopBtn { 
@@ -96,24 +94,17 @@
     body.dark-mode nav a { color:#eee; }
     body.dark-mode nav a:hover { color:#00bfff; }
     body.dark-mode header, body.dark-mode footer { background-color:#000; color:#eee; }
-
-    /* Dark Mode Section Gradients */
-    body.dark-mode section.assignment1 { 
-      background: linear-gradient(135deg, #083d77, #1251a1); color:#ddd; 
-    }
-    body.dark-mode section.assignment2 { 
-      background: linear-gradient(135deg, #155d27, #1f8435); color:#ddd; 
-    }
-    body.dark-mode section.assignment3 { 
-      background: linear-gradient(135deg, #a65f00, #d87f2c); color:#ddd; 
-    }
-    body.dark-mode iframe { box-shadow:0 0 20px #00bfff; }
+    body.dark-mode section.assignment1 { background: linear-gradient(135deg, #083d77, #1251a1); color:#ddd; }
+    body.dark-mode section.assignment2 { background: linear-gradient(135deg, #155d27, #1f8435); color:#ddd; }
+    body.dark-mode section.assignment3 { background: linear-gradient(135deg, #a65f00, #d87f2c); color:#ddd; }
+    body.dark-mode .iframe-container iframe { box-shadow:0 0 20px #00bfff; }
 
     /* Responsive tweaks */
     @media (max-width:768px){
       nav { flex-direction:column; }
       h2 { font-size:1.5rem; }
       #darkModeToggle { top:auto; bottom:100px; right:40px; }
+      .iframe-container { height: calc(100vh - 160px); }
     }
   </style>
 </head>
@@ -133,17 +124,23 @@
   <!-- Assignment Sections -->
   <section id="assignment1" class="assignment1 fade-in">
     <h2>Assignment 1</h2>
-    <iframe src="https://ayson08git33.github.io/CGD200-Assignment-No.1and2/" title="Assignment 1"></iframe>
+    <div class="iframe-container">
+      <iframe src="https://ayson08git33.github.io/CGD200-Assignment-No.1and2/" title="Assignment 1"></iframe>
+    </div>
   </section>
 
   <section id="assignment2" class="assignment2 fade-in">
     <h2>Assignment 2</h2>
-    <iframe src="https://ayson08git33.github.io/Assignment-No.2-Top-5-movies/" title="Assignment 2"></iframe>
+    <div class="iframe-container">
+      <iframe src="https://ayson08git33.github.io/Assignment-No.2-Top-5-movies/" title="Assignment 2"></iframe>
+    </div>
   </section>
 
   <section id="assignment3" class="assignment3 fade-in">
     <h2>Assignment 3</h2>
-    <iframe src="https://ayson08git33.github.io/Assignment-No.3-Artist-Page/" title="Assignment 3"></iframe>
+    <div class="iframe-container">
+      <iframe src="https://ayson08git33.github.io/Assignment-No.3-Artist-Page/" title="Assignment 3"></iframe>
+    </div>
   </section>
 
   <!-- Footer -->
@@ -179,19 +176,6 @@
       darkModeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
       darkModeToggle.setAttribute('aria-pressed', isDark);
     });
-
-    // Dynamic iframe height based on section
-    const iframes = document.querySelectorAll('iframe');
-    function adjustIframes() {
-      iframes.forEach(iframe => {
-        const section = iframe.closest('section');
-        if(section){
-          iframe.style.height = (section.clientHeight * 0.9) + 'px';
-        }
-      });
-    }
-    window.addEventListener('load', adjustIframes);
-    window.addEventListener('resize', adjustIframes);
   </script>
 
 </body>
